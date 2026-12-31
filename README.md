@@ -22,7 +22,7 @@ It never merges. You review the PR and merge it yourself.
 ## Safety
 
 - Only your Telegram account can reach it (the plugin's allowlist).
-- `.claude/settings.json` allows everyday development work: reading code, editing in the repos, git, `gh pr create`, and the repos' test and lint commands. It denies force-pushes, pushes to `main`, merging, deleting branches and worktrees, `sudo`, `curl`, reading `.env` files and Telegram tokens, and editing its own settings.
+- `.claude/settings.json` allows everyday development work: reading code, editing in the repos, git, `gh pr create`, and the repos' test and lint commands. It denies force-pushes, pushes to `main`, merging, deleting branches and worktrees, `sudo`, `curl`, reading `.env` files, Telegram tokens and access lists, and editing its own settings. In its Telegram folder it may read only `inbox/`, where the photos you send land.
 - Anything else goes through Claude Code's auto mode: a safety check lets routine commands run and blocks risky ones. Builds run in background subagents without a terminal, so a command that would need your approval is refused rather than asked. When that happens, or the check blocks something, the builder asks you in the chat instead of working around it.
 - It works in a separate worktree per issue, so it never touches the folder you or another session are using.
 

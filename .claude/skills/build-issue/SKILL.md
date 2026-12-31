@@ -18,7 +18,7 @@ Keep a short list in this conversation, one line per issue: the issue key, the s
 - **`build EDU-123`** (or `build 123`, or a Linear issue link): first react with 👀 so she knows it arrived, before loading any other tool. Then start an `issue-builder` subagent in the background with a prompt holding the issue key, the `chat_id` and her message's `message_id`. Don't reply yourself: the subagent sends the 🔨 message. If the issue already has a subagent in the list, send it the message instead of starting another.
 - **`status`**: one line per build in the list, plus any queued ones. If the list is empty, say nothing is building. Answer right away: builds run in the background, so this session is free. Each build's status card shows its current step.
 - **`stop EDU-123`**, or **`stop`** when only one build is working: stop that subagent, mark it stopped, set the 🫡 reaction on its `build` message, and reply with the key and that it stopped. Its worktree stays in place.
-- **Anything else** is about a build. Send it to that build's subagent, as she wrote it, with its `message_id`:
+- **Anything else** is about a build. Send it to that build's subagent, as she wrote it, with its `message_id`, and with its `image_path` or `attachment_file_id` if it has one, so the subagent can open the photo or file:
   1. If it names an issue key, send it to that issue's subagent.
   2. Otherwise, if exactly one build is waiting for her, send it there. If none is waiting and exactly one is working, send it there.
   3. Otherwise, ask which issue she means, listing the keys.
