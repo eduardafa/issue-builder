@@ -11,13 +11,13 @@ Eduarda sends `build EDU-123` from her phone, usually right after the Issue Draf
 
 Keep a short list in this conversation, one line per issue: the issue key, the subagent's ID, the `message_id` of her `build` message, and its state (working, waiting for her, PR ready, stopped).
 
-**One build works at a time.** Builds that are waiting for her or have a PR ready don't count. If a `build` arrives while another is working, reply that it's queued, and start it when the working one ends.
+**One build works at a time.** Builds that are waiting for her or have a PR ready don't count. If a `build` arrives while another is working, react with 👀 and reply that it's queued, and start it when the working one ends.
 
 ## Messages
 
-- **`build EDU-123`** (or `build 123`, or a Linear issue link): react with 👀, then start an `issue-builder` subagent in the background with a prompt holding the issue key, the `chat_id` and her message's `message_id`. Don't reply yourself: the subagent sends the 🔨 message. If the issue already has a subagent in the list, send it the message instead of starting another.
-- **`status`**: one line per build in the list, plus any queued ones. If the list is empty, say nothing is building.
-- **`stop EDU-123`**, or **`stop`** when only one build is working: stop that subagent, mark it stopped, and reply with the key and that it stopped. Its worktree stays in place.
+- **`build EDU-123`** (or `build 123`, or a Linear issue link): first react with 👀 so she knows it arrived, before loading any other tool. Then start an `issue-builder` subagent in the background with a prompt holding the issue key, the `chat_id` and her message's `message_id`. Don't reply yourself: the subagent sends the 🔨 message. If the issue already has a subagent in the list, send it the message instead of starting another.
+- **`status`**: one line per build in the list, plus any queued ones. If the list is empty, say nothing is building. Answer right away: builds run in the background, so this session is free. Each build's status card shows its current step.
+- **`stop EDU-123`**, or **`stop`** when only one build is working: stop that subagent, mark it stopped, set the 🫡 reaction on its `build` message, and reply with the key and that it stopped. Its worktree stays in place.
 - **Anything else** is about a build. Send it to that build's subagent, as she wrote it, with its `message_id`:
   1. If it names an issue key, send it to that issue's subagent.
   2. Otherwise, if exactly one build is waiting for her, send it there. If none is waiting and exactly one is working, send it there.
