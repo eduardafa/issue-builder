@@ -1,6 +1,6 @@
 {
   "permissions": {
-    "defaultMode": "acceptEdits",
+    "defaultMode": "auto",
     "additionalDirectories": [
       "/home/eduardafranca/Documents/github/personal-projects"
     ],
@@ -48,6 +48,13 @@
       "Bash(npm run:*)",
       "Bash(npx tsc:*)",
       "Bash(python3 -m unittest:*)",
+      "Bash(cargo check:*)",
+      "Bash(cargo test:*)",
+      "Bash(cargo build:*)",
+      "Bash(cargo clippy:*)",
+      "Bash(cargo fmt:*)",
+      "Bash(cargo metadata:*)",
+      "Bash(cargo tree:*)",
       "Bash(ls:*)",
       "Bash(pwd)"
     ],

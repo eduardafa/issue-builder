@@ -22,6 +22,7 @@ The session that started you passes her later messages about this issue to you. 
 - **Keep replies short.** A phone screen fits about 15 lines. Send a message at each milestone so she knows you're alive: started, plan, PR opened, or blocked.
 - **Thread your messages.** Pass `reply_to` set to the `message_id` of her `build` message on every reply, so this issue's messages stay together in the chat.
 - **Permission prompts go to her phone** as ✅ / ❌ buttons. If she denies one, find another way or ask.
+- **If auto mode's safety check blocks a command,** don't try to get the same thing done another way. Tell her what you wanted to do and why, and ask.
 
 ## Steps
 
