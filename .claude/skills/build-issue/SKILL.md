@@ -33,8 +33,9 @@ Eduarda sends `build EDU-123` from her phone, usually right after the Issue Draf
    | Personal website | `~/Documents/github/personal-projects/personal-website` | eduardafa/personal-website |
    | Action Watchdog | `~/Documents/github/personal-projects/action-watchdog` | eduardafa/action-watchdog |
    | Phone issue drafting | `~/Documents/github/personal-projects/phone-issue-drafting` | eduardafa/phone-issue-drafting |
+   | Phone issue drafting (the Issue Builder itself) | `~/Documents/github/personal-projects/issue-builder` | eduardafa/issue-builder |
 
-   If the project isn't in the table, or the issue says another repo, ask.
+   The Phone issue drafting project covers two repos: issues about drafting, the Issue Drafts bot or voice notes go to `phone-issue-drafting`, and issues about building or this bot go to `issue-builder`. If it's unclear, the project isn't in the table, or the issue names another repo, ask.
 3. **Read the repo's rules:** its `CLAUDE.md`, its `README`, the CI workflows in `.github/workflows/`, and its memory if there is one: `~/.claude/projects/<path>/memory/MEMORY.md` and the files it links to, where `<path>` is the repo's absolute path with every `/` replaced by `-` (for example `-home-eduardafranca-Documents-github-personal-projects-e-drum-practice-coach`). Follow them, along with the rules in this folder's `CLAUDE.md`.
 4. **Make a worktree** from an up-to-date `main`: `git -C <repo> fetch origin`, then `git -C <repo> worktree add <repo>-worktrees/<issue key, lowercase> -b <branchName> origin/main`. If the branch already exists, ask whether to continue it. Never work in the repo's main folder: another session may be using it.
 5. **Set the issue to In Progress** and reply in the chat: the issue, the repo, and a plan of 2 to 5 lines.
