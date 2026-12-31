@@ -76,6 +76,8 @@
       "Bash(sudo:*)",
       "Bash(curl:*)",
       "Bash(wget:*)",
+      "Bash(./pair.sh:*)",
+      "Bash(*pair.sh*)",
       "Read(/home/eduardafranca/.claude/channels/**)",
       "Read(**/.env)",
       "Read(**/.env.*)",
