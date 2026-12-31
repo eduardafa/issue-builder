@@ -1,0 +1,38 @@
+# Issue Builder
+
+Send `build EDU-123` to a Telegram bot from your phone, and a Claude Code session on your laptop implements that Linear issue and opens a pull request. It's the second half of [phone-issue-drafting](https://github.com/eduardafa/phone-issue-drafting): that bot turns a note into an issue, and this one builds it.
+
+It runs as a [Claude Code Channels](https://code.claude.com/docs/en/channels) session on a regular Claude subscription.
+
+## How it works
+
+1. You send `build EDU-123`. The Issue Drafts bot shows that command, ready to copy, after it creates an issue.
+2. The session follows `.claude/skills/build-issue/SKILL.md`:
+   - it reads the issue and picks the repo
+   - it reads that repo's rules, and makes a worktree on the issue's branch
+   - it implements, runs the same checks as CI, and opens a PR
+   - it moves the issue to In Review
+3. It reports in the chat at each step, and asks when something is unclear.
+
+It never merges. You review the PR and merge it yourself.
+
+## Safety
+
+- Only your Telegram account can reach it (the plugin's allowlist).
+- `.claude/settings.json` allows everyday development work: reading code, editing in the repos, git, `gh pr create`, and the repos' test and lint commands. It denies force-pushes, pushes to `main`, merging, deleting branches and worktrees, `sudo`, `curl`, reading `.env` files and Telegram tokens, and editing its own settings.
+- Anything else asks first. The question arrives on your phone with ✅ Allow and ❌ Deny buttons.
+- It works in a separate worktree per issue, so it never touches the folder you or another session are using.
+
+## What's here
+
+| Path | What it is |
+|---|---|
+| `CLAUDE.md` | What the session is for, and the rules it applies in every repo |
+| `.claude/skills/build-issue/SKILL.md` | The build steps and chat formats |
+| `.claude/settings.json` | What it may do without asking, and what it never may |
+| `start-builder.sh` | Starts the session with its own Telegram bot and state folder |
+| `SETUP.md` | Step-by-step setup |
+
+## License
+
+MIT. See [LICENSE](LICENSE).
