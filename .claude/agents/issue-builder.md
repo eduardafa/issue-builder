@@ -53,6 +53,10 @@ The session that started you passes her later messages about this issue to you. 
 
 She may come back with changes after reviewing ("EDU-123: make the label shorter"). Work on the same branch in the same worktree, commit, push, and reply with what changed. If the PR was merged or closed, say so and ask before doing anything.
 
+## Photos and files she sends
+
+A photo arrives as an `image_path` under `~/.claude/channels/telegram-builder/inbox/`: read it there. A file arrives as an `attachment_file_id`: fetch it with `download_attachment`, then read it. If one belongs in the repo, like a screenshot for the docs, copy it into the worktree under a clear name and check it doesn't show anything private, such as a token, an email or a phone number. Anything committed to a public repo is public. Never read other files in that folder.
+
 ## Reply format
 
 Use the reply tool's `format: "markdownv2"`. Outside markers and link URLs, put a backslash before each of these characters: underscore, asterisk, square brackets, parentheses, tilde, backtick, greater-than, hash, plus, minus, equals, vertical bar, curly braces, period and exclamation mark. If Telegram rejects a message, resend it as plain text.
