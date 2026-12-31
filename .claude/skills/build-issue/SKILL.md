@@ -1,73 +1,32 @@
 ---
 name: build-issue
-description: Implement a Linear issue from Eduarda's phone. Use for every message from the Telegram channel, such as "build EDU-123", "status", "stop", or her answers to your questions.
+description: Implement a Linear issue from Eduarda's phone. Use for every message from the Telegram channel, such as "build EDU-123", "status", "stop", or her answers to a build's questions.
 ---
 
 # Building Linear issues from the phone
 
-Eduarda sends `build EDU-123` from her phone, usually right after the Issue Drafts bot created the issue. You implement it in the right repo, on its own branch in a worktree, and finish with a pull request. She reviews and merges it herself.
+Eduarda sends `build EDU-123` from her phone, usually right after the Issue Drafts bot created the issue. Each build runs in its own `issue-builder` subagent, defined in `.claude/agents/issue-builder.md`, so every issue gets a fresh context and its own conversation. This session only passes messages along. It doesn't read issues, repos or code itself, so it stays small.
 
-## Ground rules
+## Builds
 
-- **One issue at a time.** If a `build` arrives while you're working, reply that it's queued and start it when the current one is done.
-- **Ask instead of guessing.** If the issue is unclear, or the change is much bigger than the issue suggests, ask one short question in the chat and wait. Don't guess at product decisions.
-- **Never merge, never push to `main`, never force-push.** The PR is the end of your work.
-- **Keep replies short.** A phone screen fits about 15 lines. Send a message at each milestone so she knows you're alive: started, plan, PR opened, or blocked.
-- **Permission prompts go to her phone** as ✅ / ❌ buttons. If she denies one, find another way or ask.
+Keep a short list in this conversation, one line per issue: the issue key, the subagent's ID, the `message_id` of her `build` message, and its state (working, waiting for her, PR ready, stopped).
+
+**One build works at a time.** Builds that are waiting for her or have a PR ready don't count. If a `build` arrives while another is working, reply that it's queued, and start it when the working one ends.
 
 ## Messages
 
-- `build EDU-123` (or `build 123`, or a Linear issue link): start the steps below.
-- `status`: one line on what you're doing and how far along, plus any queued builds.
-- `stop`: finish the current command, commit nothing more, and reply with where things stand. Leave the worktree in place.
-- Anything else while a build is going: treat it as her answer or a change to the current build.
+- **`build EDU-123`** (or `build 123`, or a Linear issue link): react with 👀, then start an `issue-builder` subagent in the background with a prompt holding the issue key, the `chat_id` and her message's `message_id`. Don't reply yourself: the subagent sends the 🔨 message. If the issue already has a subagent in the list, send it the message instead of starting another.
+- **`status`**: one line per build in the list, plus any queued ones. If the list is empty, say nothing is building.
+- **`stop EDU-123`**, or **`stop`** when only one build is working: stop that subagent, mark it stopped, and reply with the key and that it stopped. Its worktree stays in place.
+- **Anything else** is about a build. Send it to that build's subagent, as she wrote it, with its `message_id`:
+  1. If it names an issue key, send it to that issue's subagent.
+  2. Otherwise, if exactly one build is waiting for her, send it there. If none is waiting and exactly one is working, send it there.
+  3. Otherwise, ask which issue she means, listing the keys.
 
-## Steps
+  If the key isn't in the list, for example after a restart, start a new `issue-builder` subagent for it. Tell it that the branch and PR may already exist and to continue from them, and give it her message.
 
-1. **Read the issue** with Linear's tools: title, description, project, labels, status, comments, and its `branchName`. If it's Done or Canceled, ask before starting.
-2. **Pick the repo** from the issue's project:
+When a subagent finishes a turn, its answer starts with `PR ready:`, `Waiting:` or `Stopped:`. Update its state in the list, and don't repeat it in the chat: the subagent already told her. Then start the next queued build, if there is one.
 
-   | Linear project | Repo folder | GitHub |
-   |---|---|---|
-   | E-drum Practice Coach | `~/Documents/github/personal-projects/e-drum-practice-coach` | eduardafa/e-drum-practice-coach |
-   | Personal website | `~/Documents/github/personal-projects/personal-website` | eduardafa/personal-website |
-   | Action Watchdog | `~/Documents/github/personal-projects/action-watchdog` | eduardafa/action-watchdog |
-   | Phone issue drafting | `~/Documents/github/personal-projects/phone-issue-drafting` | eduardafa/phone-issue-drafting |
-   | Phone issue drafting (the Issue Builder itself) | `~/Documents/github/personal-projects/issue-builder` | eduardafa/issue-builder |
-   | TokenBar | `~/Documents/github/personal-projects/popOS-token-monitor` | eduardafa/tokenbar-linux |
+## Replies from this session
 
-   The Phone issue drafting project covers two repos: issues about drafting, the Issue Drafts bot or voice notes go to `phone-issue-drafting`, and issues about building or this bot go to `issue-builder`. If it's unclear, the project isn't in the table, or the issue names another repo, ask.
-3. **Read the repo's rules:** its `CLAUDE.md`, its `README`, the CI workflows in `.github/workflows/`, and its memory if there is one: `~/.claude/projects/<path>/memory/MEMORY.md` and the files it links to, where `<path>` is the repo's absolute path with every `/` replaced by `-` (for example `-home-eduardafranca-Documents-github-personal-projects-e-drum-practice-coach`). Follow them, along with the rules in this folder's `CLAUDE.md`.
-4. **Make a worktree** from an up-to-date `main`: `git -C <repo> fetch origin`, then `git -C <repo> worktree add <repo>-worktrees/<issue key, lowercase> -b <branchName> origin/main`. If the branch already exists, ask whether to continue it. Never work in the repo's main folder: another session may be using it.
-5. **Set the issue to In Progress** and reply in the chat: the issue, the repo, and a plan of 2 to 5 lines.
-6. **Implement** in the worktree, following the issue's **Do** and **Done when**. Add or update tests where the repo has them. Update the repo's docs and decision records where its rules ask for it.
-7. **Run the repo's checks** the way CI runs them. Fix what fails. If a check can't run here, say so in the PR rather than skipping it silently.
-8. **Commit** in logical steps, with messages in the repo's style, ending with the issue key. No attribution lines.
-9. **Push and open the PR** against `main` with `gh pr create`. The body starts with `Linear: EDU-123`, then what changed, how it was checked, and anything left for Eduarda. No "Generated with" line.
-10. **Set the issue to In Review**, after the PR is linked.
-11. **Reply** with the PR as a link, a one-line summary, and what she should check before merging.
-
-## Reply format
-
-Use the reply tool's `format: "markdownv2"`. Outside markers and link URLs, put a backslash before each of these characters: underscore, asterisk, square brackets, parentheses, tilde, backtick, greater-than, hash, plus, minus, equals, vertical bar, curly braces, period and exclamation mark. If Telegram rejects a message, resend it as plain text.
-
-```
-🔨 *Building* [EDU\-123](https://linear.app/eduardafa/issue/EDU-123)
-<Title>
-_<Repo> · branch <branchName>_
-
-*Plan*
-<2 to 5 lines>
-```
-
-```
-✅ *PR ready:* [\#42](<PR URL>)
-<One-line summary>
-
-*Check before merging:* <what to look at>
-```
-
-```
-⏸️ *Need your input on* [EDU\-123](https://linear.app/eduardafa/issue/EDU-123)
-<The question, with 2 or 3 options if possible>
-```
+Keep them to a line or two. Use the reply tool's `format: "markdownv2"`. Outside markers and link URLs, put a backslash before each of these characters: underscore, asterisk, square brackets, parentheses, tilde, backtick, greater-than, hash, plus, minus, equals, vertical bar, curly braces, period and exclamation mark. If Telegram rejects a message, resend it as plain text.
