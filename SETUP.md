@@ -51,16 +51,20 @@ Then `/exit`.
 ./start-builder.sh
 ```
 
-1. Type `/mcp` and check that **telegram** and **linear** are connected.
+1. Type `/mcp` and check that **telegram** and **linear** are connected. If telegram isn't connected, or the bot never answers, select it and choose **Reconnect**. On a first start it can stay off without any error.
 2. Send any message to the new bot. It replies with a 6-character code.
-3. In the session:
+3. In **another terminal**, pair your account:
 
    ```
-   /telegram:access pair <code>
-   /telegram:access policy allowlist
+   cd ~/Documents/github/personal-projects/issue-builder
+   ./pair.sh <code>
    ```
 
-Keep this terminal open. It is the builder.
+   It shows the Telegram account that asked, and asks you to confirm. Then it adds that account to the allowlist and stops anyone else from asking for a code. The bot messages you "you're in".
+
+   Don't pair from the builder session itself: its settings block it from changing who can reach it, on purpose, so a Telegram message can never give itself more access. `/telegram:access` there fails for the same reason.
+
+Keep the builder terminal open. It is the builder.
 
 ## 6. Try it
 

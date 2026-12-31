@@ -35,6 +35,7 @@ It never merges. You review the PR and merge it yourself.
 | `.claude/agents/issue-builder.md` | The subagent that builds one issue: the steps and chat formats |
 | `.claude/settings.json` | What it may do without asking, and what it never may |
 | `start-builder.sh` | Starts the session with its own Telegram bot and state folder |
+| `pair.sh` | Pairs your Telegram account with the bot, run by you in another terminal |
 | `SETUP.md` | Step-by-step setup |
 
 ## License
